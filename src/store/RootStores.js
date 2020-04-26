@@ -1,11 +1,13 @@
 const React = require('react');
 import ServiceCallsAuthentication from '../store/models/ServiceCallsAuthentication';
+import AWSConfig from './models/AWSConfig';
+import AWSAppSyncConfig from './models/AWSAppSyncConfig';
 
 class RootStores
 {
     constructor() 
     {
-        this.serviceAuthentication = new ServiceCallsAuthentication(null, null);
+        this.serviceAuthentication = new ServiceCallsAuthentication(AWSConfig, AWSAppSyncConfig);
     }
 }
 

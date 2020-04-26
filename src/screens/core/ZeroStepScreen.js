@@ -3,8 +3,15 @@ const React = require('react');
 import {Navigation} from 'react-native-navigation';
 import { Component } from 'react';
 import { View, Text } from 'react-native';
+import { autorun } from 'mobx';
 import { observer, inject } from 'mobx-react';
 import { RootStoresContext } from '../../store/RootStores';
+import Loader from '../../components/Loader';
+
+let isWelcomeCalled = false;
+let isLoginCalled = false;
+
+var moreIcon;
 
 @observer
 class ZeroStepScreen extends Component
@@ -15,13 +22,25 @@ class ZeroStepScreen extends Component
         super(props);
     }
 
+    async componentDidMount()
+    {
+        try
+        {
+            await this.context.serviceAuthentication.initializeApp();
+            await this.context.serviceAuthentication.checkUserAuthState();
+        }
+        catch(e)
+        {
+            console.log(e);
+        }
+    }
+
     renderLoaded()
     {
-        /*if (!isWelcomeCalled && !isLoginCalled)
+        if (!isWelcomeCalled && !isLoginCalled)
         {
             return <Loader size="large"/>;
-        }*/
-        this.changeToLoginView();
+        }
     }
 
     changeToLoginView()
@@ -73,10 +92,50 @@ class ZeroStepScreen extends Component
 
     render()
     {
+        autorun(() => 
+        {
+            if (this.context.serviceAuthentication.isLoggedIn)
+            {
+                this.changeToWelcomeView();
+            }
+            else
+            {
+                this.changeToLoginView();
+            }
+        })
+
         return (
-        <View>{this.renderLoaded()}</View>
+        <View style={styles.root}>
+            {this.renderLoaded()}
+        </View>
         );
     }
 }
 
 module.exports = ZeroStepScreen;
+
+const styles = 
+{
+    root: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: '#e8e8e8',
+    },
+    bar: {
+      flex: 1,
+      flexDirection: 'column',
+      backgroundColor: '#e8e8e8',
+      justifyContent: 'space-between'
+    },
+    h1: {
+      fontSize: 24,
+      textAlign: 'center',
+      margin: 30
+    },
+    footer: {
+      fontSize: 10,
+      color: '#888',
+      marginTop: 10
+    }
+ };

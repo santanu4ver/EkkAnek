@@ -3,6 +3,7 @@ import JoinAppStyles from '../../styles/JoinAppStyles';
 import Constants from '../../utils/Constants';
 import Utils from "../../utils/Utils";
 import { observer } from 'mobx-react';
+import Loader from '../../components/Loader';
 
 const { Component } = require('react');
 const { View, TextInput, TouchableOpacity, Text, Alert, Dimensions, Keyboard } = require('react-native');
@@ -99,11 +100,44 @@ class LoginScreen extends Component
       this.rootStores.serviceAuthentication.isLoggedIn = "vendi";
     }
 
-    onClickForgotPassScreen = () => {
+    onClickForgotPassScreen = () => 
+    {
     }
 
-    onClickLogin()
+    async onClickLogin() 
     {
+      const {userid, password} = this.state;
+      if (!userid || !password) return;
+      
+      try
+      {
+        // for some reason if keyboard shows
+        // rnn.resetTo does app terminate, thus
+        Keyboard.dismiss();
+        this.setState({isConnecting: true});
+
+        await this.rootStores.serviceAuthentication.signInToAWS(
+          userid, password, this.onLoginSuccess, this.onLoginError
+          );
+      }
+      catch(e)
+      {
+        console.log(e);
+      }
+    }
+
+    onLoginSuccess = (user) =>
+    {
+      this.setState({isConnecting: false});
+    }
+
+    onLoginError = (message) =>
+    {
+      this.setState({isConnecting: false});
+      if (message)
+      {
+        Alert.alert('Error!', message);
+      }
     }
 }
 
