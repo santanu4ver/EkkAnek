@@ -4,6 +4,7 @@ import Constants from '../../utils/Constants';
 import Utils from "../../utils/Utils";
 import { observer } from 'mobx-react';
 import Loader from '../../components/Loader';
+import { Navigation } from 'react-native-navigation';
 
 const { Component } = require('react');
 const { View, TextInput, TouchableOpacity, Text, Alert, Dimensions, Keyboard } = require('react-native');
@@ -97,11 +98,19 @@ class LoginScreen extends Component
 
     onClickRegister = () =>
     {
-      this.rootStores.serviceAuthentication.isLoggedIn = "vendi";
+
     }
 
     onClickForgotPassScreen = () => 
     {
+      Navigation.push(this.props.componentId, {
+        component: {
+          name: 'com.ekkanek.ForgotPasswordScreen',
+          passProps: {
+            rootStores: this.rootStores
+          }
+        }
+      });
     }
 
     async onClickLogin() 
@@ -129,6 +138,7 @@ class LoginScreen extends Component
     onLoginSuccess = (user) =>
     {
       this.setState({isConnecting: false});
+      this.rootStores.serviceAuthentication.isLoggedIn = true;
     }
 
     onLoginError = (message) =>

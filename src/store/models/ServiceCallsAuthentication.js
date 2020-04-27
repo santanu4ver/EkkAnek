@@ -103,6 +103,28 @@ export default class ServiceCallsAuthentication
         }
     }
 
+    @action async forgotPassword(email, successCallback, failCallback)
+    {
+        Auth.forgotPassword(email)
+        .then(() => {
+            successCallback();
+        })
+        .catch(e => {
+            failCallback(e.message);
+        });
+    }
+
+    @action async forgotPasswordSubmit(email, code, password, successCallback, failCallback)
+    {
+        Auth.forgotPasswordSubmit(email, code, password)
+        .then(() => {
+            successCallback();
+        })
+        .catch(e => {
+            failCallback(e.message);
+        });
+    }
+
     @computed get isMyListingUpdated()
     {
         return "Hello Gandus!";

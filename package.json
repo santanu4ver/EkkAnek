@@ -14,6 +14,7 @@
     "@babel/plugin-proposal-decorators": "^7.8.3",
     "@babel/runtime": "^7.9.2",
     "@react-native-community/netinfo": "^5.8.0",
+    "amazon-cognito-identity-js": "^4.2.2",
     "aws-amplify": "^3.0.9",
     "aws-amplify-react-native": "^4.1.0",
     "date-fns": "^2.12.0",
