@@ -98,7 +98,14 @@ class LoginScreen extends Component
 
     onClickRegister = () =>
     {
-
+      Navigation.push(this.props.componentId, {
+        component: {
+          name: 'com.ekkanek.RegistrationScreen',
+          passProps: {
+            rootStores: this.rootStores
+          }
+        }
+      });
     }
 
     onClickForgotPassScreen = () => 

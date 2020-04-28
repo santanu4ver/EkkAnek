@@ -49,7 +49,6 @@ export default class ServiceCallsAuthentication
         })
         .catch(e => {
             failCallback(e.message);
-            //this.setLoginErrorMessage(e.message);
         });
     }
 
@@ -81,7 +80,6 @@ export default class ServiceCallsAuthentication
         })
         .catch(e => {
             failCallback(e.message);
-            //this.setRegisterErrorMessage(e.message);
         });
     }
 
@@ -119,6 +117,46 @@ export default class ServiceCallsAuthentication
         Auth.forgotPasswordSubmit(email, code, password)
         .then(() => {
             successCallback();
+        })
+        .catch(e => {
+            failCallback(e.message);
+        });
+    }
+
+    @action async registerToAWS(email, phone, password, successCallback, failCallback)
+    {
+        Auth.signUp({
+            username: email,
+            password: password,
+            attributes: {
+                email: email,
+                phone_number: phone
+            }
+        })
+        .then(serverObject => {
+            successCallback(serverObject);
+        })
+        .catch(e => {
+            failCallback(e.message);
+        });
+    }
+
+    @action async confirmSignupCodeToAWS(email, code, successCallback, failCallback)
+    {
+        Auth.confirmSignUp(email, code)
+        .then(value => {
+            successCallback(value);
+        })
+        .catch(e => {
+            failCallback(e.message);
+        });
+    }
+
+    @action async resendSignupCodeToAWS(email, successCallback, failCallback)
+    {
+        Auth.resendSignUp(email)
+        .then(value => {
+            successCallback(value);
         })
         .catch(e => {
             failCallback(e.message);

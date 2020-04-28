@@ -13,6 +13,7 @@
     "@babel/core": "^7.6.2",
     "@babel/plugin-proposal-decorators": "^7.8.3",
     "@babel/runtime": "^7.9.2",
+    "@react-native-community/checkbox": "^0.3.0",
     "@react-native-community/netinfo": "^5.8.0",
     "amazon-cognito-identity-js": "^4.2.2",
     "aws-amplify": "^3.0.9",

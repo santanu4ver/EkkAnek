@@ -102,7 +102,7 @@ class ForgotPasswordScreen extends Component
         {
             this.setState({isConnecting: true});
             await this.rootStores.serviceAuthentication.forgotPassword(
-                email, this.onForgotPasswordCodeSent, this.onForgotPasswordFail
+                email, this.onForgotPasswordCodeSent, this.onAgentRequestFail
                 );
         }
         catch(e)
@@ -119,7 +119,9 @@ class ForgotPasswordScreen extends Component
         try
         {
             this.setState({isConnecting: true});
-            await this.rootStores.serviceAuthentication.forgotPasswordSubmit(email, resetCode, newPassword);
+            await this.rootStores.serviceAuthentication.forgotPasswordSubmit(
+                email, resetCode, newPassword, this.onVerificationCodeSuccess, this.onAgentRequestFail
+                );
         }
         catch(e)
         {
@@ -130,15 +132,23 @@ class ForgotPasswordScreen extends Component
     onForgotPasswordCodeSent = () =>
     {
         this.setState({isConnecting: false, codeSent: true});
+        Alert.alert('Note!', 'Verification code has been sent to your registered email. Enter the code along with your new password.');
     }
     
-    onForgotPasswordFail = (message) =>
+    onAgentRequestFail = (message) =>
     {
         this.setState({isConnecting: false});
         if (message)
         {
             Alert.alert('Error!', message);
         }
+    }
+
+    onVerificationCodeSuccess = () =>
+    {
+        this.setState({isConnecting: false});
+        Alert.alert('Success!', 'Password reset successfully! Try to login with new password.');
+        this.onClickCancel();
     }
 }
 

@@ -96,6 +96,7 @@ class ZeroStepScreen extends Component
         {
             if (this.context.serviceAuthentication.isLoggedIn)
             {
+                console.log('logged in user');
                 this.changeToWelcomeView();
             }
             else
