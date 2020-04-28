@@ -55,12 +55,13 @@ export default class ServiceCallsAuthentication
     @action async signOut(successCallback, failCallback)
     {
         try {
-            await Auth.signOut();
+            const currentUser = Auth.userPool.getCurrentUser();
+            await currentUser.signOut();
             this.clearLoginFootprint();
-            successCallback();
+            if (successCallback != null) successCallback();
         } catch (err) {
             console.log('error while create user: ', err);
-            failCallback(err);
+            if (failCallback != null) failCallback(err);
         }
     }
 
@@ -97,7 +98,7 @@ export default class ServiceCallsAuthentication
         {
             console.log('error: ', err);
             this.setUserConfirmationFromLoginInterface(null);
-            if (callback != null) callback(this.loggedInUser);
+            if (callback != null) callback(null);
         }
     }
 

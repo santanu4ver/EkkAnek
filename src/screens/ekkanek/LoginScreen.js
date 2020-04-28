@@ -5,6 +5,7 @@ import Utils from "../../utils/Utils";
 import { observer } from 'mobx-react';
 import Loader from '../../components/Loader';
 import { Navigation } from 'react-native-navigation';
+import RootHandlers from '../../store/RootHandler';
 
 const { Component } = require('react');
 const { View, TextInput, TouchableOpacity, Text, Alert, Dimensions, Keyboard } = require('react-native');
@@ -146,6 +147,7 @@ class LoginScreen extends Component
     {
       this.setState({isConnecting: false});
       this.rootStores.serviceAuthentication.isLoggedIn = true;
+      RootHandlers.setRootMain(this.rootStores);
     }
 
     onLoginError = (message) =>

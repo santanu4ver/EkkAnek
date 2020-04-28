@@ -3,13 +3,15 @@ const React = require('react');
 import {Navigation} from 'react-native-navigation';
 import { Component } from 'react';
 import { View, Text } from 'react-native';
+import { observer } from 'mobx-react';
 import { autorun } from 'mobx';
-import { observer, inject } from 'mobx-react';
 import { RootStoresContext } from '../../store/RootStores';
 import Loader from '../../components/Loader';
+import RootHandlers from '../../store/RootHandler';
 
 let isWelcomeCalled = false;
 let isLoginCalled = false;
+let isStartupUserStateChecked = false;
 
 var moreIcon;
 
@@ -27,7 +29,7 @@ class ZeroStepScreen extends Component
         try
         {
             await this.context.serviceAuthentication.initializeApp();
-            await this.context.serviceAuthentication.checkUserAuthState();
+            await this.context.serviceAuthentication.checkUserAuthState(this.onUserLoginStateChecked);
         }
         catch(e)
         {
@@ -37,6 +39,7 @@ class ZeroStepScreen extends Component
 
     renderLoaded()
     {
+        console.log("render loaded");
         if (!isWelcomeCalled && !isLoginCalled)
         {
             return <Loader size="large"/>;
@@ -45,62 +48,32 @@ class ZeroStepScreen extends Component
 
     changeToLoginView()
     {
-        Navigation.setRoot({
-            root: {
-                stack: {
-                    children: [
-                        {
-                            component: {
-                                name: 'com.ekkanek.LoginScreen',
-                                passProps:
-                                {
-                                    rootStores: this.context
-                                }
-                            }
-                        }
-                    ]
-                }
-            }
-        });
+        RootHandlers.setRootLogin(this.context);
     }
 
     changeToWelcomeView()
     {
-        Navigation.setRoot({
-            root: {
-                stack: {
-                    children: [
-                        {
-                            component: {
-                                name: 'com.ekkanek.EventsScreen',
-                                options: { // Optional options object to configure the screen
-                                    topBar: {
-                                        visible: true
-                                    }
-                                },
-                                passProps: 
-                                {
-                                    rootStores: this.context
-                                }
-                            }
-                        }
-                    ]
-                }
-            }
-        });
+        RootHandlers.setRootMain(this.context);
     }
 
+    onUserLoginStateChecked = (user) =>
+    {
+        isStartupUserStateChecked = true;
+        this.context.serviceAuthentication.isLoggedIn = user ? true : false;
+    }
+    
     render()
     {
         autorun(() => 
         {
-            if (this.context.serviceAuthentication.isLoggedIn)
+            if (this.context.serviceAuthentication.isLoggedIn && !isWelcomeCalled && isStartupUserStateChecked)
             {
-                console.log('logged in user');
+                isWelcomeCalled = true;
                 this.changeToWelcomeView();
             }
-            else
+            else if (!this.context.serviceAuthentication.isLoggedIn && !isLoginCalled && isStartupUserStateChecked)
             {
+                isLoginCalled = true;
                 this.changeToLoginView();
             }
         })
