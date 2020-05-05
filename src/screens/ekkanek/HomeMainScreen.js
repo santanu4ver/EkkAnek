@@ -1,13 +1,12 @@
 const React = require('react');
 
-import { Navigation } from 'react-native-navigation';
 import { observer } from 'mobx-react';
 import { Component } from 'react';
-import { TabView, TabBar, SceneMap } from 'react-native-tab-view';
-import { View, Text, TouchableOpacity, Dimensions, StatusBar } from 'react-native';
+import { TabView } from 'react-native-tab-view';
+import { View, Dimensions, StatusBar } from 'react-native';
 
 import EventsScreen from './EventsScreen';
-
+import EventAddScreen from './EventAddScreen';
 import RootHandlers from '../../store/RootHandler';
 
 const styles = 
@@ -19,14 +18,9 @@ const styles =
       backgroundColor: '#dfe5e8'
     },
     container: {
-        marginTop: StatusBar.currentHeight,
-      }
+      marginTop: StatusBar.currentHeight
+    }
 }
-
-  
-  const SecondRoute = () => (
-    <View style={[styles.root, { backgroundColor: '#673ab7' }]} />
-  );
 
 let {width} = Dimensions.get('window');
 
@@ -41,24 +35,20 @@ class HomeMainScreen extends Component
       this.onClickLogout = this.onClickLogout.bind(this);
 
       this.state = {
-        index: 0,
+        index: 1,
         routes: [
-          { key: 'first', title: 'First' },
-          { key: 'second', title: 'Second' },
+          { key: 'add', title: 'Add' },
+          { key: 'events', title: 'Events' },
         ]
       };
     }
 
-    
-
-    _handleIndexChange = index => this.setState({ index });
-
     renderScene = ({ route }) => {
       switch (route.key) {
-        case 'first':
+        case 'add':
+          return <EventAddScreen {...this.props}/>;
+        case 'events':
           return <EventsScreen {...this.props}/>;
-        case 'second':
-          return <SecondRoute />;
         default:
           return null;
       }
@@ -66,17 +56,19 @@ class HomeMainScreen extends Component
 
     render()
     {
-      console.log('HOME MAIN SCREEN LOADED');
-        return (
-                <TabView
-                    onIndexChange={this._handleIndexChange}
-                    navigationState={this.state}
-                    renderScene={this.renderScene}
-                    initialLayout={{width: width}}
-                    style={styles.container}
-                />
-            
+      return (
+        <TabView
+          onIndexChange={this.handleIndexChange}
+          navigationState={this.state}
+          renderScene={this.renderScene}
+          initialLayout={{width: width}}
+          style={styles.container}/>
         );
+    }
+
+    handleIndexChange = (index) => 
+    {
+      this.setState({ index });
     }
 
     async onClickLogout() 

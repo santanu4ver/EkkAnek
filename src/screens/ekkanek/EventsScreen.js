@@ -40,7 +40,7 @@ class EventsScreen extends Component
             <View style={styles.root}>
                 <TouchableOpacity style={{width:width * .8, padding: 12, alignItems:'center', marginBottom: 20}}
                     onPress={this.onClickLogout}>
-                    <Text style={{fontSize: 17, fontWeight: '600'}}>GANDU</Text>
+                    <Text style={{fontSize: 17, fontWeight: '600'}}>LOGOUT</Text>
                 </TouchableOpacity>
             </View>
         );

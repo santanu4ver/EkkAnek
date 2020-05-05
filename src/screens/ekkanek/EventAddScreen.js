@@ -1,0 +1,65 @@
+const React = require('react');
+
+import { Navigation } from 'react-native-navigation';
+import { observer } from 'mobx-react';
+import { Component } from 'react';
+import { View, Text, TouchableOpacity, Dimensions } from 'react-native';
+import RootHandlers from '../../store/RootHandler';
+import { RootStoresContext } from '../../store/RootStores';
+
+const styles = 
+{
+    root: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: '#dfe5e8'
+    }
+}
+
+let {width} = Dimensions.get('window');
+
+@observer
+class EventAddScreen extends Component
+{
+    constructor(props) 
+    {
+      super(props);
+      this.rootStores = this.props.rootStores;
+
+      this.onClickLogout = this.onClickLogout.bind(this);
+
+      this.state = {
+        userid: null
+      };
+    }
+
+    render()
+    {
+        return (
+            <View style={styles.root}>
+                <Text style={{fontSize: 17, fontWeight: '600'}}>EVENT ADD</Text>
+            </View>
+        );
+    }
+
+    async onClickLogout() 
+    {
+      try
+      {
+        await this.rootStores.serviceAuthentication.signOut(this.onLogoutSuccess);
+      }
+      catch(e)
+      {
+        console.log(e);
+      }
+    }
+
+    onLogoutSuccess = () =>
+    {
+      this.rootStores.serviceAuthentication.isLoggedIn = false;
+      RootHandlers.setRootLogin(this.rootStores);
+    }
+}
+
+module.exports = EventAddScreen;
