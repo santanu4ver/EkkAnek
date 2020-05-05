@@ -1,4 +1,5 @@
 import { Navigation } from 'react-native-navigation';
+import Constants from '../utils/Constants';
 
 export default class RootHandlers
 {
@@ -31,7 +32,7 @@ export default class RootHandlers
                     children: [
                         {
                             component: {
-                                name: 'com.ekkanek.EventsScreen',
+                                name: 'com.ekkanek.HomeMainScreen',
                                 options: { // Optional options object to configure the screen
                                     topBar: {
                                         visible: true
