@@ -61,8 +61,7 @@ class HomeMainScreen extends Component
           onIndexChange={this.handleIndexChange}
           navigationState={this.state}
           renderScene={this.renderScene}
-          initialLayout={{width: width}}
-          style={styles.container}/>
+          initialLayout={{width: width}}/>
         );
     }
 
