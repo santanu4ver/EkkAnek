@@ -5,6 +5,7 @@ import { observer } from 'mobx-react';
 import { Component } from 'react';
 import { lastDayOfMonth } from 'date-fns';
 const { View, Text, ScrollView, RefreshControl, TouchableOpacity, Dimensions } = require('react-native');
+import update from 'immutability-helper';
 
 import StepA from '../../components/newJoinSteps/StepA';
 import StepB from '../../components/newJoinSteps/StepB';

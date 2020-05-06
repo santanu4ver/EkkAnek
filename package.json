@@ -21,6 +21,7 @@
     "date-fns": "^2.12.0",
     "detox": "14.x.x",
     "graphql-tag": "^2.10.3",
+    "immutability-helper": "^3.0.2",
     "lodash": "^4.17.15",
     "mobx": "^5.15.4",
     "mobx-persist": "^0.4.1",

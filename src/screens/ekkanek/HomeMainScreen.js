@@ -25,7 +25,7 @@ class HomeMainScreen extends Component
           { key: 'add', title: 'Add'},
           { key: 'events', title: 'Events' },
           { key: 'zone', title: 'Zone' },
-          { key: 'mine', title: 'My Items' },
+          { key: 'mine', title: 'My Bag' },
         ]
       };
     }

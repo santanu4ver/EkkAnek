@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 const { View, Text, TouchableOpacity } = require('react-native');
 import Styles from '../../styles/JoinAppStyles';
+import RadioButton from '../RadioButton';
 const { Dimensions } = require('react-native');
 
 let {width} = Dimensions.get('window');
@@ -56,8 +57,9 @@ class FormRadio extends React.PureComponent
                 <Text style={Styles.formLabel}>{this.props.fieldLabel}</Text>
                 {this.state.collection ? this.state.collection.map((i, index) => 
                     <TouchableOpacity key={index} onPress={() => this.toggleRadioToSelected(i.label)}
-                        style={[{width: width-16, height: 50}, (index == this.state.collection.length - 1) ? {borderBottomWidth :0} : null]}>
-                        <Text style={{fontSize: 15, color: '#666666'}}>{i.label}</Text>
+                        style={[{flexDirection: 'row', alignItems: 'center', flex:1, height: 50}, (index < this.state.collection.length - 1) ? {borderBottomWidth :1} : null]}>
+                        <Text style={{fontSize: 15, color: '#666666', flex: 85}}>{i.label}</Text>
+                        <RadioButton selected={i.isSelected} style={{flex: 15}}/>
                     </TouchableOpacity>
                 ) : null}
           </View>
