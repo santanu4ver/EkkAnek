@@ -8,6 +8,8 @@ import { autorun } from 'mobx';
 import { RootStoresContext } from '../../store/RootStores';
 import Loader from '../../components/Loader';
 import RootHandlers from '../../store/RootHandler';
+import Entypo from 'react-native-vector-icons/Entypo';
+import ConstantIcons from '../../utils/ConstantIcons';
 
 let isWelcomeCalled = false;
 let isLoginCalled = false;
@@ -60,6 +62,48 @@ class ZeroStepScreen extends Component
     {
         isStartupUserStateChecked = true;
         this.context.serviceAuthentication.isLoggedIn = user ? true : false;
+        this.context.serviceCallsPlayground.loggedInUserDetails = user;
+    }
+
+    populateIcons = () =>
+    {
+        return new Promise(function (resolve, reject) {
+        Promise.all(
+            [
+                Entypo.getImageSource('dots-three-vertical', 18),
+                Entypo.getImageSource('heart-outlined', 18),
+                Entypo.getImageSource('cycle', 22),
+                Entypo.getImageSource('camera', 32),
+                Entypo.getImageSource('check', 22)
+            ]
+        ).then((values) => {
+            moreIcon = values[0];
+            ConstantIcons.favIcon = values[1];
+            ConstantIcons.refreshIcon = values[2];
+            ConstantIcons.cameraIcon = values[3];
+            ConstantIcons.checkIcon = values[4];
+            resolve(true);
+        }).catch((error) => {
+            console.log(error);
+            reject(error);
+        }).done();
+        });
+    };
+
+    async changeBeforeWelcomeView()
+    {
+        if (!ConstantIcons.favIcon)
+        {
+            this.populateIcons().then(() => {
+                this.changeToWelcomeView();
+            }).catch((error) => {
+                console.error(error);
+            });
+        }
+        else
+        {
+            this.changeToWelcomeView();
+        }
     }
     
     render()
@@ -69,7 +113,7 @@ class ZeroStepScreen extends Component
             if (this.context.serviceAuthentication.isLoggedIn && !isWelcomeCalled && isStartupUserStateChecked)
             {
                 isWelcomeCalled = true;
-                this.changeToWelcomeView();
+                this.changeBeforeWelcomeView();
             }
             else if (!this.context.serviceAuthentication.isLoggedIn && !isLoginCalled && isStartupUserStateChecked)
             {

@@ -147,6 +147,7 @@ class LoginScreen extends Component
     {
       this.setState({isConnecting: false});
       this.rootStores.serviceAuthentication.isLoggedIn = true;
+      this.rootStores.serviceCallsPlayground.loggedInUserDetails = user;
       RootHandlers.setRootMain(this.rootStores);
     }
 

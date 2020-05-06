@@ -61,6 +61,7 @@ class EventsScreen extends Component
     onLogoutSuccess = () =>
     {
       this.rootStores.serviceAuthentication.isLoggedIn = false;
+      this.rootStores.serviceCallsPlayground.loggedInUserDetails = null;
       RootHandlers.setRootLogin(this.rootStores);
     }
 }
