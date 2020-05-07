@@ -67,7 +67,7 @@ class StepB extends BasePureComponent
 
     openLightBox = (props) =>
     {
-        this.props.navigator.showLightBox({
+        /*this.props.navigator.showLightBox({
             screen: "com.ekkanek.PickerLightBox",
             passProps: props,
             style: {
@@ -75,7 +75,7 @@ class StepB extends BasePureComponent
                 backgroundColor: 'rgba(0, 0, 0, 0.7)',
                 tapBackgroundToDismiss: true
             }
-        });
+        });*/
     }
 
     dismissLightBox = (value, field) => 

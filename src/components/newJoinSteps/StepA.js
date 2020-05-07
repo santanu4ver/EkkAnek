@@ -8,6 +8,7 @@ import FormRadio from '../forms/FormRadio';
 import FormButtonRow from '../forms/FormButtonRow';
 import Constants from '../../utils/Constants';
 import {format} from 'date-fns';
+import { Navigation } from 'react-native-navigation';
 
 const { View, Text } = require('react-native');
 
@@ -41,14 +42,14 @@ class StepA extends BasePureComponent
 
     handleCalendarTap = () =>
     {
-        this.props.navigator.showModal({
+        /*Navigation.showModal({
             screen: 'com.ekkanek.FormCalendar',
             passProps: {
                 updateFunc: this.onDateRangeUpdate.bind(this),
                 startDate: this.props.startDate,
                 endDate: this.props.endDate
             }
-        });
+        });*/
     }
 
     handleMonthOnlyTap = () =>
@@ -63,17 +64,19 @@ class StepA extends BasePureComponent
 
             initValue = [yearIndex.toString(), this.props.startMonth.getMonth().toString()];
         }
-
-        this.props.navigator.showModal({
-            screen: 'com.ekkanek.FormMultiPicker',
-            passProps: {
-                updateFunc: this.onMonthUpdate.bind(this),
-                fieldLabel: 'Select Desginated Year/Month',
-                data: [Constants.getYears(), Constants.getMonths()],
-                label: ['Year', 'Month'], 
-                initValue: initValue
+        
+        /*Navigation.showModal({
+            component: {
+                name: 'com.ekkanek.FormMultiPicker',
+                passProps: {
+                    updateFunc: this.onMonthUpdate.bind(this),
+                    fieldLabel: 'Select Desginated Year/Month',
+                    data: [Constants.getYears(), Constants.getMonths()],
+                    label: ['Year', 'Month'], 
+                    initValue: initValue
+                }
             }
-        });
+        });*/
     }
 
     onDateRangeUpdate = (dates) =>
@@ -159,9 +162,30 @@ class StepA extends BasePureComponent
         });
     }
 
-    openLightBox = (props) =>
+    openLightBox = (propslocal) =>
     {
-        this.props.navigator.showLightBox({
+        Navigation.showModal({
+            stack: {
+                children: [{
+                  component: {
+                    name: 'com.ekkanek.PickerLightBox',
+                    passProps: propslocal
+                  }
+                }]
+              }
+        });
+        /*Navigation.showOverlay({
+            component: {
+                name: 'com.ekkanek.PickerLightBox',
+                passProps: propslocal,
+                options: {
+                    overlay: {
+                      interceptTouchOutside: true
+                    }
+                }
+            }
+        });
+        Navigation.showModal({
             screen: "com.ekkanek.PickerLightBox",
             passProps: props,
             style: {
@@ -169,12 +193,13 @@ class StepA extends BasePureComponent
                 backgroundColor: 'rgba(0, 0, 0, 0.7)',
                 tapBackgroundToDismiss: true
             }
-        });
+        });*/
     }
 
     dismissLightBox = (value, field) => 
     {
-        this.props.navigator.dismissLightBox();
+        Navigation.dismissModal();
+        //this.props.navigator.dismissLightBox();
         if (value) this.props.updateFunc(value, field);
     };
 
