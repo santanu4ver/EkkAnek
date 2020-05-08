@@ -42,14 +42,25 @@ class StepA extends BasePureComponent
 
     handleCalendarTap = () =>
     {
-        /*Navigation.showModal({
-            screen: 'com.ekkanek.FormCalendar',
-            passProps: {
-                updateFunc: this.onDateRangeUpdate.bind(this),
-                startDate: this.props.startDate,
-                endDate: this.props.endDate
-            }
-        });*/
+        Navigation.showModal({
+            stack: {
+                children: [{
+                  component: {
+                    name: 'com.ekkanek.FormCalendar',
+                    passProps: {
+                        updateFunc: this.onDateRangeUpdate.bind(this),
+                        startDate: this.props.startDate,
+                        endDate: this.props.endDate
+                    },
+                    options: {
+                        overlay: {
+                          interceptTouchOutside: true
+                        }
+                    }
+                  }
+                }]
+              }
+        });
     }
 
     handleMonthOnlyTap = () =>
@@ -65,18 +76,13 @@ class StepA extends BasePureComponent
             initValue = [yearIndex.toString(), this.props.startMonth.getMonth().toString()];
         }
         
-        /*Navigation.showModal({
-            component: {
-                name: 'com.ekkanek.FormMultiPicker',
-                passProps: {
-                    updateFunc: this.onMonthUpdate.bind(this),
-                    fieldLabel: 'Select Desginated Year/Month',
-                    data: [Constants.getYears(), Constants.getMonths()],
-                    label: ['Year', 'Month'], 
-                    initValue: initValue
-                }
-            }
-        });*/
+        this.openLightBox({
+            updateFunc: this.onMonthUpdate.bind(this),
+            fieldLabel: 'Select Desginated Year/Month',
+            data: [Constants.getYears(), Constants.getMonths()],
+            label: ['Year', 'Month'], 
+            initValue: initValue
+        });
     }
 
     onDateRangeUpdate = (dates) =>
@@ -169,37 +175,21 @@ class StepA extends BasePureComponent
                 children: [{
                   component: {
                     name: 'com.ekkanek.PickerLightBox',
-                    passProps: propslocal
+                    passProps: propslocal,
+                    options: {
+                        overlay: {
+                          interceptTouchOutside: true
+                        }
+                    }
                   }
                 }]
               }
         });
-        /*Navigation.showOverlay({
-            component: {
-                name: 'com.ekkanek.PickerLightBox',
-                passProps: propslocal,
-                options: {
-                    overlay: {
-                      interceptTouchOutside: true
-                    }
-                }
-            }
-        });
-        Navigation.showModal({
-            screen: "com.ekkanek.PickerLightBox",
-            passProps: props,
-            style: {
-                backgroundBlur: 'dark',
-                backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                tapBackgroundToDismiss: true
-            }
-        });*/
     }
 
     dismissLightBox = (value, field) => 
     {
-        Navigation.dismissModal();
-        //this.props.navigator.dismissLightBox();
+        Navigation.dismissAllModals();
         if (value) this.props.updateFunc(value, field);
     };
 
