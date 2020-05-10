@@ -2,7 +2,7 @@ import React from 'react';
 import BasePureComponent from '../../screens/core/BasePureComponent';
 import PropTypes from 'prop-types';
 import {StyleSheet, View, Text} from 'react-native';
-import {Calendar, DayType} from 'react-native-calendario';
+import {Calendar} from 'react-native-calendario';
 import Styles from '../../styles/JoinAppStyles';
 import Constants from '../../utils/Constants';
 import {format} from 'date-fns';
@@ -78,7 +78,7 @@ class FormCalendar extends BasePureComponent
 
   formattedDateString(dateValue)
   {
-      return format(dateValue, 'YYYY-MM-DD');
+      return format(dateValue, 'yyyy-MM-dd');
   }
 
   render() {
@@ -87,7 +87,7 @@ class FormCalendar extends BasePureComponent
         <Text style={Styles.formHeader}>Select Date or Date Range</Text>
         <Calendar
               monthHeight={370}
-              startingMonth="2018-08-01"
+              startingMonth=""
               startDate={this.props.startDate ? this.formattedDateString(this.props.startDate) : ''}
               endDate={this.props.endDate ? this.formattedDateString(this.props.endDate) : ''}
               numberOfMonths={100}

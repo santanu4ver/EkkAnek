@@ -15,6 +15,7 @@ function registerScreens()
     Navigation.registerComponent('com.ekkanek.RegistrationConfirmationScreen', () => require('./ekkanek/RegistrationConfirmationScreen'));
     Navigation.registerComponent('com.ekkanek.PickerLightBox', () => require('../components/dialogs/PickerLightBox'));
     Navigation.registerComponent('com.ekkanek.FormCalendar', () => require('../components/dialogs/FormCalendar'));
+    Navigation.registerComponent('com.ekkanek.FormMultiPicker', () => require('../components/dialogs/FormMultiPicker'));
     Navigation.registerComponent('com.ekkanek.EventsScreen', () => gestureHandlerRootHOC(EventsScreen));
     Navigation.registerComponent('com.ekkanek.EventAddScreen', () => gestureHandlerRootHOC(EventAddScreen));
 }

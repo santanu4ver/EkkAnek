@@ -75,13 +75,27 @@ class StepA extends BasePureComponent
 
             initValue = [yearIndex.toString(), this.props.startMonth.getMonth().toString()];
         }
-        
-        this.openLightBox({
-            updateFunc: this.onMonthUpdate.bind(this),
-            fieldLabel: 'Select Desginated Year/Month',
-            data: [Constants.getYears(), Constants.getMonths()],
-            label: ['Year', 'Month'], 
-            initValue: initValue
+
+        Navigation.showModal({
+            stack: {
+                children: [{
+                  component: {
+                    name: 'com.ekkanek.FormMultiPicker',
+                    passProps: {
+                        updateFunc: this.onMonthUpdate.bind(this),
+                        fieldLabel: 'Select Desginated Year/Month',
+                        data: [Constants.getYears(), Constants.getMonths()],
+                        label: ['Year', 'Month'], 
+                        initValue: initValue
+                    },
+                    options: {
+                        overlay: {
+                          interceptTouchOutside: true
+                        }
+                    }
+                  }
+                }]
+              }
         });
     }
 
@@ -92,7 +106,7 @@ class StepA extends BasePureComponent
 
         // set new date values
         this.props.updateFunc(dates.startDate, 'startDate');
-        this.props.updateFunc(dates.endDate, 'endDate');
+        if (dates.endDate) this.props.updateFunc(dates.endDate, 'endDate');
     }
 
     onMonthUpdate = (monthValue) =>
@@ -141,12 +155,12 @@ class StepA extends BasePureComponent
         if (this.props.isDateSpecific == null) return 'Select from the above options to enter'
         else if (this.props.isDateSpecific && this.props.startDate)
         {
-            var dateRange = format(this.props.startDate, 'DD/MM/YYYY');
-            if (this.props.endDate) dateRange += ' - ' + format(this.props.endDate, 'DD/MM/YYYY');
+            var dateRange = format(this.props.startDate, 'dd/MM/yyyy');
+            if (this.props.endDate) dateRange += ' - ' + format(this.props.endDate, 'dd/MM/yyyy');
             return dateRange;
         }
         else if (this.props.isDateSpecific) return 'Enter a date or date range';
-        else if (this.props.startMonth) return format(this.props.startMonth, 'MM/YYYY');
+        else if (this.props.startMonth) return format(this.props.startMonth, 'MM/yyyy');
         else return 'Enter a month';
     }
 
