@@ -120,12 +120,15 @@ class StepA extends BasePureComponent
             this.props.updateFunc(null, 'endDate');
         }
 
-        // generate a new date by month
-        var tmpDate = new Date();
-        tmpDate.setFullYear(Number(Constants.getYears()[monthValue[0]].label), monthValue[1], 1);
-        
-        // set month field
-        this.props.updateFunc(tmpDate, 'startMonth');
+        // update only when we have both year and month selected
+        if (typeof(monthValue[0]) === 'string')
+        {
+            // generate a new date by month
+            var tmpDate = new Date();
+            tmpDate.setFullYear(Number(Constants.getYears()[monthValue[0]].label), monthValue[1], 1);
+            // set month field
+            this.props.updateFunc(tmpDate, 'startMonth');
+        }
     }
 
     getDateOptionCollection = () =>
