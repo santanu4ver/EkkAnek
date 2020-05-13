@@ -36,8 +36,6 @@ export default class ServiceCallsAuthentication
             aws_appsync_region: this.apiKeysStoreAppSync.aws_appsync_region,
             aws_appsync_authenticationType: this.apiKeysStoreAppSync.aws_appsync_authenticationType,
             aws_appsync_apiKey: this.apiKeysStoreAppSync.aws_appsync_apiKey});
-
-        this.loadUserFromStorage();
     }
 
     @action async signInToAWS(email, password, successCallback, failCallback)
@@ -88,11 +86,19 @@ export default class ServiceCallsAuthentication
     {
         try 
         {
-            //this.setUserState(null); //temp to check login
             const user = await Auth.currentAuthenticatedUser();
-            if (user) this.setUserConfirmationFromLoginInterface(user);
-            else this.setUserConfirmationFromLoginInterface(null);
-            if (callback != null) callback(this.loggedInUser);
+            if (user) 
+            {
+                this.setUserConfirmationFromLoginInterface(user);
+                
+                const loggedInUserDetails = await this.loadUserFromStorage();
+                if (callback != null) callback(loggedInUserDetails);
+            }
+            else 
+            {
+                this.setUserConfirmationFromLoginInterface(null);
+                if (callback != null) callback(null);
+            }
         }
         catch (err) 
         {
@@ -124,24 +130,6 @@ export default class ServiceCallsAuthentication
         });
     }
 
-    @action async registerToAWS(email, phone, password, successCallback, failCallback)
-    {
-        Auth.signUp({
-            username: email,
-            password: password,
-            attributes: {
-                email: email,
-                phone_number: phone
-            }
-        })
-        .then(serverObject => {
-            successCallback(serverObject);
-        })
-        .catch(e => {
-            failCallback(e.message);
-        });
-    }
-
     @action async confirmSignupCodeToAWS(email, code, successCallback, failCallback)
     {
         Auth.confirmSignUp(email, code)
@@ -164,15 +152,15 @@ export default class ServiceCallsAuthentication
         });
     }
 
+    @action async loadUserFromStorage()
+    {
+        const savedUser = await AsyncStorage.getItem('@EkkAnekStorage:loggedInUser');
+        return JSON.parse(savedUser);
+    }
+
     @computed get isMyListingUpdated()
     {
         return "Hello Gandus!";
-    }
-
-    async loadUserFromStorage()
-    {
-        const savedUser = await AsyncStorage.getItem('@EkkAnekStorage:loggedInUser');
-        this.loggedInUser = JSON.parse(savedUser);
     }
 
     setUserConfirmationFromLoginInterface(user)

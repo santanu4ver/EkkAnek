@@ -6,6 +6,7 @@ import FormRadio from '../forms/FormRadio';
 import FormButtonRow from '../forms/FormButtonRow';
 import FormList from '../forms/FormList';
 import Constants from '../../utils/Constants';
+import { Navigation } from 'react-native-navigation';
 
 const { View, Text } = require('react-native');
 
@@ -65,36 +66,48 @@ class StepB extends BasePureComponent
         });
     }
 
-    openLightBox = (props) =>
+    openLightBox = (propslocal) =>
     {
-        /*this.props.navigator.showLightBox({
-            screen: "com.ekkanek.PickerLightBox",
-            passProps: props,
-            style: {
-                backgroundBlur: 'dark',
-                backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                tapBackgroundToDismiss: true
-            }
-        });*/
+        Navigation.showModal({
+            stack: {
+                children: [{
+                  component: {
+                    name: 'com.ekkanek.PickerLightBox',
+                    passProps: propslocal,
+                    options: {
+                        overlay: {
+                          interceptTouchOutside: true
+                        }
+                    }
+                  }
+                }]
+              }
+        });
     }
 
     dismissLightBox = (value, field) => 
     {
-        this.props.navigator.dismissLightBox();
+        Navigation.dismissAllModals();
         if (value) this.props.updateFunc(value, field);
     };
 
     handleRegionTap = () =>
     {
-        this.props.navigator.showModal({
-            screen: 'com.ekkanek.FormAutoCompletionList',
-            passProps: {
-                updateFunc: this.props.updateFunc,
-                fieldName: 'locationbase',
-                suggestions: Constants.locationOptions,
-                tagsSelected: this.props.locationbase,
-                placeholder: 'Search a region'
-            }
+        Navigation.showModal({
+            stack: {
+                children: [{
+                  component: {
+                    name: 'com.ekkanek.FormAutoCompletionList',
+                    passProps: {
+                        updateFunc: this.props.updateFunc,
+                        fieldName: 'locationbase',
+                        suggestions: Constants.locationOptions,
+                        tagsSelected: this.props.locationbase,
+                        placeholder: 'Search a region'
+                    }
+                  }
+                }]
+              }
         });
     }
 

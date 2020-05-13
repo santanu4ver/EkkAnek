@@ -32,8 +32,7 @@ class RegistrationConfirmationScreen extends Component
         this.onClickConfirm = this.onClickConfirm.bind(this);
         this.onClickResendCode = this.onClickResendCode.bind(this);
         this.onClickCancel = this.onClickCancel.bind(this);
-        //this.onCodeConfirmed = this.onCodeConfirmed.bind(this);
-        //this.onUserMessageClose = this.onUserMessageClose.bind(this);
+        this.onCodeConfirmed = this.onCodeConfirmed.bind(this);
 
         this.state = 
         {
@@ -108,7 +107,7 @@ class RegistrationConfirmationScreen extends Component
         }
     }
 
-    /*async onCodeConfirmed()
+    async onCodeConfirmed()
     {
         try
         {
@@ -116,7 +115,7 @@ class RegistrationConfirmationScreen extends Component
 
             // add the user to db
             this.isConfirmationShown = false;
-            this.props.serviceCallsPlayground.createNewUser(
+            this.rootStores.serviceCallsPlayground.createNewUser(
                 initialName, this.props.email, this.props.phone, Utils.getRandomProfileImage(), false
                 );
         }
@@ -124,14 +123,14 @@ class RegistrationConfirmationScreen extends Component
         {
             console.log(e);
         }
-    }*/
+    }
 
     onSignupCodeSubmitted = (value) =>
     {
         this.setState({isConnecting: false});
         if (value && value.toLowerCase() == 'success')
         {
-            //this.onCodeConfirmed();
+            this.onCodeConfirmed();
             Navigation.popToRoot(this.props.componentId);
         }
     }

@@ -131,9 +131,9 @@ class EventAddScreen extends Component
             this.onRefresh();
             this.setState({step: 0});
             this.refs._scrollView.scrollTo({y: 0, animated: false});
-            Utils.showUserMessage(this.props.navigator, "Your post is now published!", "!Success", Utils.MESSAGE_TYPE_SUCCESS, null);
-            this.releaseBusyState();
+            //Utils.showUserMessage(this.props.navigator, "Your post is now published!", "!Success", Utils.MESSAGE_TYPE_SUCCESS, null);
           }
+          this.releaseBusyState();
         }
       }
       catch(e)
@@ -257,7 +257,8 @@ class EventAddScreen extends Component
 
     renderNameChangeMessageUI = () =>
     {
-      if (!this.rootStores.serviceCallsPlayground.loggedInUserDetails.isUpdated)
+      if (this.rootStores.serviceCallsPlayground.loggedInUserDetails && 
+        !this.rootStores.serviceCallsPlayground.loggedInUserDetails.isUpdated)
       {
         return <View style={styles.nameChangeMessageRow}>
                 <TouchableOpacity style={{flex: 1, alignItems: 'center', justifyContent: 'center', flexDirection: 'row'}} onPress={this.onUpdateProfileLink}>
