@@ -271,7 +271,25 @@ class EventAddScreen extends Component
 
     onUpdateProfileLink = () =>
     {
-        this.props.navigator.showModal({
+      Navigation.showModal({
+        stack: {
+            children: [{
+              component: {
+                name: 'com.ekkanek.UserProfile',
+                title: 'Profile',
+                passProps: {
+                  rootStores: this.rootStores
+                },
+                options: {
+                    overlay: {
+                      interceptTouchOutside: true
+                    }
+                }
+              }
+            }]
+          }
+      });
+        /*this.props.navigator.showModal({
             screen: 'com.ekkanek.UserProfile',
             title: 'Profile',
             passProps: {
@@ -290,7 +308,7 @@ class EventAddScreen extends Component
                 buttonColor: Constants.themeYellowColor
               }]
             }
-        });
+        });*/
     }
 
     onRefresh = () =>
