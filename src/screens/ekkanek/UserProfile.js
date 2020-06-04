@@ -14,8 +14,10 @@ import FormButtonRow from '../../components/forms/FormButtonRow';
 import Icon from 'react-native-vector-icons/Entypo';
 import Constants from "../../utils/Constants";
 import Utils from "../../utils/Utils";
+import RootHandlers from '../../store/RootHandler';
 
 const ImagePicker = NativeModules.ImageCropPicker;
+var isLoggedOut = false;
 
 @observer
 class UserProfile extends Component 
@@ -36,7 +38,30 @@ class UserProfile extends Component
     this.onProfileImageChange = this.onProfileImageChange.bind(this);
     //this.props.navigator.setOnNavigatorEvent(this.onNavigatorEvent.bind(this));
   }
-
+  
+  componentDidMount() 
+  {
+    this.navigationEventListener = Navigation.events().bindComponent(this);
+  }
+  
+  componentWillUnmount() 
+  {
+    if (this.navigationEventListener) 
+    {
+      this.navigationEventListener.remove();
+    }
+  }
+  
+  componentDidDisappear = () =>
+  {
+    if (this.isLoggedOut)
+    {
+      this.rootStores.serviceAuthentication.isLoggedIn = false;
+      this.rootStores.serviceCallsPlayground.loggedInUserDetails = null;
+      RootHandlers.setRootLogin(this.rootStores);
+    }
+  }
+  
   onNavigatorEvent(event) 
   {
     if (event.type == 'NavBarButtonPress' && event.id == 'submit_profile') 
@@ -160,10 +185,8 @@ class UserProfile extends Component
 
   onLogoutSuccess = () =>
   {
-    this.rootStores.serviceAuthentication.isLoggedIn = false;
-    this.rootStores.serviceCallsPlayground.loggedInUserDetails = null;
+    this.isLoggedOut = true;
     Navigation.dismissAllModals();
-    RootHandlers.setRootLogin(this.rootStores);
   }
 
   render() 
@@ -183,7 +206,8 @@ class UserProfile extends Component
                     </TouchableOpacity> : null}
                 </View>
                 <FormInput fieldName={'name'} fieldLabel={'Name'}
-                    defaultValue={this.rootStores.serviceCallsPlayground.loggedInUserDetails.name}
+                    defaultValue={this.rootStores.serviceCallsPlayground.loggedInUserDetails ? 
+                      this.rootStores.serviceCallsPlayground.loggedInUserDetails.name : ''}
                     fieldPlaceholder={'Name to be shown'}
                     updateFunc={this.handleChange}/>
                 <FormInformation defaultValue='This name will be your identity to the Ekk/Anek users, and how they will see it.'/>

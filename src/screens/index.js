@@ -19,8 +19,8 @@ function registerScreens()
     Navigation.registerComponent('com.ekkanek.FormAutoCompletionList', () => require('../components/dialogs/FormAutoCompletionList'));
     Navigation.registerComponent('com.ekkanek.UserProfile', () => require('./ekkanek/UserProfile'));
     
-    Navigation.registerComponent('com.ekkanek.EventsScreen', () => gestureHandlerRootHOC(EventsScreen));
-    Navigation.registerComponent('com.ekkanek.EventAddScreen', () => gestureHandlerRootHOC(EventAddScreen));
+    //Navigation.registerComponent('com.ekkanek.EventsScreen', () => gestureHandlerRootHOC(EventsScreen));
+    //Navigation.registerComponent('com.ekkanek.EventAddScreen', () => gestureHandlerRootHOC(EventAddScreen));
 }
 
 module.exports = 
