@@ -1,9 +1,5 @@
 const React = require('react');
-import { gestureHandlerRootHOC } from 'react-native-gesture-handler';
 const { Navigation } = require('react-native-navigation');
-
-import EventsScreen from './ekkanek/EventsScreen';
-import EventAddScreen from './ekkanek/EventAddScreen';
 
 function registerScreens() 
 {
@@ -18,9 +14,7 @@ function registerScreens()
     Navigation.registerComponent('com.ekkanek.FormMultiPicker', () => require('../components/dialogs/FormMultiPicker'));
     Navigation.registerComponent('com.ekkanek.FormAutoCompletionList', () => require('../components/dialogs/FormAutoCompletionList'));
     Navigation.registerComponent('com.ekkanek.UserProfile', () => require('./ekkanek/UserProfile'));
-    
-    //Navigation.registerComponent('com.ekkanek.EventsScreen', () => gestureHandlerRootHOC(EventsScreen));
-    //Navigation.registerComponent('com.ekkanek.EventAddScreen', () => gestureHandlerRootHOC(EventAddScreen));
+    Navigation.registerComponent('com.ekkanek.PostingDetails', () => require('./ekkanek/PostingDetails'));
 }
 
 module.exports = 
