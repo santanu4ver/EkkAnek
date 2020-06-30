@@ -1,8 +1,7 @@
 import React from "react";
 import {Text, View, Image} from "react-native";
-import { CheckBox } from "native-base";
+import CheckBox from '@react-native-community/checkbox';
 import BasePureComponent from '../../screens/core/BasePureComponent';
-import Constants from "../../utils/Constants";
 
 export default class JoineesRenderer extends BasePureComponent
 {
@@ -29,8 +28,7 @@ export default class JoineesRenderer extends BasePureComponent
                 <View style={styles.container}>
                     {<Image style={styles.image} source={{uri: data.authorImage}}/>}
                     <Text style={{color: '#000', fontSize: 15, flex: 1}}>{data.authorName}</Text>
-                    {this.props.showAsOwnerPost ? <CheckBox checked={this.state.isSelected} onPress={() => this.toggleSwitch()}
-                        style={{marginRight: 10}}/> : null}
+                    {this.props.showAsOwnerPost ? <CheckBox value={this.state.isSelected} style={{borderColor: '#999999', marginRight: 10}} onChange={() => this.toggleSwitch()}/> : null}
                 </View>
                 <View style={styles.line}></View>
             </View>

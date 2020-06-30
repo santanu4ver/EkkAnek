@@ -120,9 +120,9 @@ class Joinees extends React.Component
 			const hasJoinee = this.state.dataProvider.length > 0;
 
 			return <View style={{flex: 1, flexDirection:'row'}}>
-					<ProgressButton ref="rmoveJoineeButton" disabled={!hasJoinee} buttonStyle={{backgroundColor:Constants.themeColor, flex: 1, marginRight: 4}}
+					<ProgressButton ref="rmoveJoineeButton" disabled={hasJoinee} buttonStyle={{backgroundColor:Constants.themeColor, flex: 1, marginRight: 4}}
 				onPress={() => this.onDeleteRequest()} label="Remove Joinee(s)" fontStyle={{color:Constants.themeYellowColor, fontWeight:'bold'}}/>
-					<ProgressButton ref="sendEmailButton" disabled={!hasJoinee} buttonStyle={{backgroundColor:Constants.themeColor, flex: 1, marginLeft: 4}}
+					<ProgressButton ref="sendEmailButton" disabled={hasJoinee} buttonStyle={{backgroundColor:Constants.themeColor, flex: 1, marginLeft: 4}}
 				onPress={() => this.onEmailRequest()} label="Send Email" fontStyle={{color:Constants.themeYellowColor, fontWeight:'bold'}}/>
 				</View>;
 		}

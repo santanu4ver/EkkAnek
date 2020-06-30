@@ -115,14 +115,14 @@ class ListingDetailsMiddle extends BasePureComponent
         if (this.props.isDateSpecific != null && this.props.isDateSpecific)
         {
             return <View style={{flex: 4, alignItems: 'center', justifyContent: 'center'}}>
-                    <Text style={styles.dateStyle}>{format(parse(this.props.startDate), 'DD/MM/YYYY')}</Text>
-                    <Text style={styles.dateStyle}>{format(parse(this.props.endDate), 'DD/MM/YYYY')}</Text>
+                    <Text style={styles.dateStyle}>{format(this.props.startDate, 'yyyy-MM-dd')}</Text>
+                    <Text style={styles.dateStyle}>{format(this.props.endDate, 'yyyy-MM-dd')}</Text>
                 </View>;
         }
         else
         {
             return <View style={{flex: 4, alignItems: 'center', justifyContent: 'center'}}>
-                    <Text style={styles.dateStyle}>{format(parse(this.props.startMonth), 'MM/YYYY')}</Text>
+                    <Text style={styles.dateStyle}>{format(this.props.startMonth, 'MM/yyyy')}</Text>
                 </View>;
         }
     }

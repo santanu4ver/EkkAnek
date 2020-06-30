@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Text, ActivityIndicator, View} from 'react-native';
+import {Text, ActivityIndicator, View, TouchableOpacity} from 'react-native';
 
 class ProgressButton extends React.PureComponent 
 {

@@ -35,13 +35,14 @@ class PostingDetails extends Component
     this.onBodyScroll = this.onBodyScroll.bind(this);
     this.getTabHeight = this.getTabHeight.bind(this);
     this.onChangeTab = this.onChangeTab.bind(this);
-    this.props.navigator.setOnNavigatorEvent(this.onNavigatorEvent.bind(this));
+    //this.props.navigator.setOnNavigatorEvent(this.onNavigatorEvent.bind(this));
   }
 
   componentDidMount()
   {
+    /*
     this.props.navigator.setStyle({
-      navBarCustomView: PostingDetailsNavbar, /*'com.ekkanek.PostingDetailsNavbar',*/
+      navBarCustomView: PostingDetailsNavbar, //'com.ekkanek.PostingDetailsNavbar',
       navBarComponentAlignment: 'fill',
       navBarCustomViewInitialProps: {
         navigator: this.props.navigator,
@@ -50,6 +51,7 @@ class PostingDetails extends Component
         authorName: this.props.post.authorName
       },
     });
+    */
   }
 
   componentWillUnmount()
@@ -117,7 +119,7 @@ class PostingDetails extends Component
 
   toggleFAB = () => 
   {
-    if (this.isFavShowing) {
+    /*if (this.isFavShowing) {
       this.props.navigator.setButtons({
         fab: {}
       });
@@ -134,7 +136,7 @@ class PostingDetails extends Component
         }
       });
       this.isFavShowing = true;
-    }
+    }*/
   };
 
   render() 
@@ -151,7 +153,7 @@ class PostingDetails extends Component
         <ScrollView style={{flex: 1}}
           onScroll={this.onBodyScroll.bind(this)}>
           <ListingDetailsHeader images={post.images} authorName={post.authorName} 
-            authorImage={post.authorImage} nameActivity={post.nameActivity} navigator={this.props.navigator}
+            authorImage={post.authorImage} nameActivity={post.nameActivity}
             eventId={post.id}/>
           <ListingDetailsMiddle isDateSpecific={post.isDateSpecific} numberInvitees={post.numberInvitees}
             costSharing={post.costSharing} sex={post.sex} isLimitedToContacts={post.isLimitedToContacts}

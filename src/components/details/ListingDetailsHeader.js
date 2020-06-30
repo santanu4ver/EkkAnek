@@ -54,6 +54,7 @@ class ListingDetailsHeader extends BasePureComponent
 
     handleCommentsTap = () =>
     {
+        /*
         this.props.navigator.showModal({
             screen: 'com.ekkanek.PostingComments',
             passProps: {
@@ -73,6 +74,7 @@ class ListingDetailsHeader extends BasePureComponent
                 }]
             }
         });
+        */
     }
 
     render()
