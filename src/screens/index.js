@@ -15,6 +15,7 @@ function registerScreens()
     Navigation.registerComponent('com.ekkanek.FormAutoCompletionList', () => require('../components/dialogs/FormAutoCompletionList'));
     Navigation.registerComponent('com.ekkanek.UserProfile', () => require('./ekkanek/UserProfile'));
     Navigation.registerComponent('com.ekkanek.PostingDetails', () => require('./ekkanek/PostingDetails'));
+    Navigation.registerComponent('com.ekkanek.PostingDetailsNavbar', () => require('../components/PostingDetailsNavbar'));
 }
 
 module.exports = 

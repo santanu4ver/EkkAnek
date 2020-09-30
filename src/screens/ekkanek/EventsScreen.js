@@ -154,6 +154,28 @@ class EventsScreen extends Component
             post: post, 
             viewAuthor: this.viewAuthor,
             rootStores: this.rootStores
+          },
+          options: {
+            topBar: {
+              visible: true,
+              background: {
+                color: '#ffff00'
+              },
+              rightButtons: [
+                {
+                  id: 'profileButtonView',
+                  component: {
+                    name: 'com.ekkanek.PostingDetailsNavbar',
+                    alignment: 'fill',
+                    passProps: {
+                      onAuthorClick: this.viewAuthor,
+                      authorImage: post.authorImage,
+                      authorName: post.authorName
+                    }
+                  }
+                }
+              ]
+            }
           }
         }
       });

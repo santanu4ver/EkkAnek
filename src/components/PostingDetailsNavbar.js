@@ -43,13 +43,10 @@ class PostingDetailsNavbar extends BasePureComponent
     render() {
         return (
             <View style={styles.container}>
-                <TouchableWithoutFeedback onPress={this.onClose.bind(this)}>
-                    <Icon name={'md-arrow-back'} size={30} color={Constants.themeYellowColor} style={{marginRight: 20}}/>
-                </TouchableWithoutFeedback>
-                {<TouchableOpacity onPress={this.props.onAuthorClick.bind(this)} activeOpacity={0.8}>
-                    <Image style={styles.image} source={{uri: this.props.authorImage}}/>
-                </TouchableOpacity>}
                 <Text style={styles.text}>{this.props.authorName}</Text>
+                <TouchableOpacity onPress={this.props.onAuthorClick.bind(this)} activeOpacity={0.8}>
+                    <Image style={styles.image} source={{uri: this.props.authorImage}}/>
+                </TouchableOpacity>
             </View>
         );
     }
@@ -61,15 +58,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center'
   },
-  button: {
-    alignSelf: 'center',
-    // backgroundColor: 'green'
-  },
   text: {
     color: Constants.themeYellowColor,
     fontSize: 18,
     fontWeight: '700', 
-    marginLeft: 10
+    marginRight: 10
   },
   image: {
     height: 40,
@@ -77,7 +70,7 @@ const styles = StyleSheet.create({
     borderRadius: 26,
     borderWidth: 2,
     borderColor: Constants.themeYellowColor
-}
+    }
 });
 
-export default PostingDetailsNavbar;
+module.exports = PostingDetailsNavbar;

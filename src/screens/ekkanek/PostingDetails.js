@@ -5,14 +5,11 @@ import ListingDetailsHeader from '../../components/details/ListingDetailsHeader'
 import ListingDetailsMiddle from '../../components/details/ListingDetailsMiddle';
 
 import {Navigation} from 'react-native-navigation';
-import PostingDetailsNavbar from '../../components/PostingDetailsNavbar';
 import ScrollableTabView, {DefaultTabBar} from 'react-native-scrollable-tab-view';
 import Descriptions from '../../components/details/Descriptions';
 import Joinees from '../../components/details/Joinees';
 import Constants from '../../utils/Constants';
 import ConstantIcons from '../../utils/ConstantIcons';
-
-//Navigation.registerComponent('com.ekkanek.PostingDetailsNavbar', () => PostingDetailsNavbar);
 
 let {width} = Dimensions.get('window');
 let currentInPageTabIndex = -1;
@@ -40,6 +37,21 @@ class PostingDetails extends Component
 
   componentDidMount()
   {
+    /*Navigation.mergeOptions(this.props.componentId, {
+      topBar: {
+        background: {
+          color: '#ffff00',
+          component: {
+            name: 'com.ekkanek.PostingDetailsNavbar',
+            passProps: {
+                onAuthorClick: this.viewAuthor,
+                authorImage: this.props.post.authorImage,
+                authorName: this.props.post.authorName
+            }
+          }
+        }
+      }
+    });*/
     /*
     this.props.navigator.setStyle({
       navBarCustomView: PostingDetailsNavbar, //'com.ekkanek.PostingDetailsNavbar',
