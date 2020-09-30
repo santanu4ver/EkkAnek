@@ -196,7 +196,7 @@ class EventsScreen extends Component
 
     viewAuthor = (post) =>
     {
-      //Utils.viewAuthor(this.props.navigator, post.authorId, post.authorName, post.authorImage);
+      Utils.viewAuthor(Navigation, post.authorId, post.authorName, post.authorImage);
     }
 
     getInitialContent = () =>

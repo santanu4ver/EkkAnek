@@ -16,6 +16,7 @@ function registerScreens()
     Navigation.registerComponent('com.ekkanek.UserProfile', () => require('./ekkanek/UserProfile'));
     Navigation.registerComponent('com.ekkanek.PostingDetails', () => require('./ekkanek/PostingDetails'));
     Navigation.registerComponent('com.ekkanek.PostingDetailsNavbar', () => require('../components/PostingDetailsNavbar'));
+    Navigation.registerComponent('com.ekkanek.ProfileViewLightBox', () => require('../components/dialogs/ProfileViewLightBox'));
 }
 
 module.exports = 

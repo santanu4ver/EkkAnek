@@ -94,18 +94,24 @@ class Utils
 
     static viewAuthor(navigator, id, name, image)
     {
-      navigator.showLightBox({
-        screen: "com.ekkanek.ProfileViewLightBox",
-        passProps: {
-          authorImage: image,
-          authorName: name,
-          authorId: id
-        },
-        style: {
-            backgroundBlur: 'dark',
-            backgroundColor: 'rgba(0, 0, 0, 0.7)',
-            tapBackgroundToDismiss: true
-        }
+      navigator.showModal({
+        stack: {
+            children: [{
+              component: {
+                name: 'com.ekkanek.ProfileViewLightBox',
+                passProps: {
+                  authorImage: image,
+                  authorName: name,
+                  authorId: id
+                },
+                options: {
+                    overlay: {
+                      interceptTouchOutside: true
+                    }
+                }
+              }
+            }]
+          }
       });
     }
 
