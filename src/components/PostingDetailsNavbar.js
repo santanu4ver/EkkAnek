@@ -15,13 +15,11 @@ import Icon from 'react-native-vector-icons/Ionicons';
 class PostingDetailsNavbar extends BasePureComponent 
 {
     static defaultProps = {
-        authorImage: '',
-        authorName: ''
+        post: {}
     };
 
     static propTypes = {
-        authorImage: PropTypes.string.isRequired,
-        authorName: PropTypes.string.isRequired,
+        post: PropTypes.object.isRequired,
         onAuthorClick: PropTypes.func
     };
 
@@ -31,7 +29,8 @@ class PostingDetailsNavbar extends BasePureComponent
         this.state = {};
 
         this._bind(
-            'onClose'
+            'onClose',
+            'onProfileImageClick'
         );
     }
 
@@ -40,12 +39,17 @@ class PostingDetailsNavbar extends BasePureComponent
         this.props.navigator.pop();
     }
 
+    onProfileImageClick = () =>
+    {
+        this.props.onAuthorClick(this.props.post);
+    }
+
     render() {
         return (
             <View style={styles.container}>
-                <Text style={styles.text}>{this.props.authorName}</Text>
-                <TouchableOpacity onPress={this.props.onAuthorClick.bind(this)} activeOpacity={0.8}>
-                    <Image style={styles.image} source={{uri: this.props.authorImage}}/>
+                <Text style={styles.text}>{this.props.post.authorName}</Text>
+                <TouchableOpacity onPress={this.onProfileImageClick.bind(this)} activeOpacity={0.8}>
+                    <Image style={styles.image} source={{uri: this.props.post.authorImage}}/>
                 </TouchableOpacity>
             </View>
         );

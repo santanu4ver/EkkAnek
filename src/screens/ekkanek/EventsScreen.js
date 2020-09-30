@@ -169,8 +169,7 @@ class EventsScreen extends Component
                     alignment: 'fill',
                     passProps: {
                       onAuthorClick: this.viewAuthor,
-                      authorImage: post.authorImage,
-                      authorName: post.authorName
+                      post: post
                     }
                   }
                 }
