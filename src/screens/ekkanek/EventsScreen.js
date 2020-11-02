@@ -178,22 +178,9 @@ class EventsScreen extends Component
           }
         }
       });
-      /*this.props.navigator.push({
-        screen: 'com.ekkanek.PostingDetails',
-        passProps: {post: post, viewAuthor: this.viewAuthor},
-        navigatorStyle: {
-          navBarBackgroundColor: Constants.themeColor,
-          navBarTextColor: Constants.themeYellowColor,
-          navBarButtonColor: Constants.themeYellowColor,
-          navBarTextFontSize: 22
-        },
-        navigatorButtons: {
-          leftButtons: [{}]
-        }
-      });*/
     }
 
-    viewAuthor = (post) =>
+    viewAuthor(post)
     {
       Utils.viewAuthor(Navigation, post.authorId, post.authorName, post.authorImage);
     }
