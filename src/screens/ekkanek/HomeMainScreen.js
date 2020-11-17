@@ -22,10 +22,9 @@ class HomeMainScreen extends Component
       this.state = {
         index: 1,
         routes: [
-          { key: 'add', title: 'Add'},
-          { key: 'events', title: 'Events' },
-          { key: 'zone', title: 'Zone' },
-          { key: 'mine', title: 'My Bag' },
+          { key: 'add', title: 'NEW'},
+          { key: 'events', title: 'EVENTS' },
+          { key: 'mine', title: 'SAVED' },
         ]
       };
     }

@@ -6,6 +6,8 @@ import Constants from '../utils/Constants';
 
 import ImagePicker from 'react-native-image-crop-picker';
 
+let currentImagesInListing = [];
+
 const ImageStripImage = ({img}) =>
 {
     renderImage = (image) =>
@@ -22,7 +24,8 @@ class ImageStrip extends React.PureComponent
 {
     static propTypes = {
         updateFunc: PropTypes.func.isRequired,
-        images: PropTypes.array
+        images: PropTypes.array,
+        maxImageCount: PropTypes.number
     };
 
     pickMultiple() 
@@ -32,14 +35,18 @@ class ImageStrip extends React.PureComponent
           waitAnimationEnd: false,
           includeExif: true,
           includeBase64: true,
+          maxFiles: this.props.maxImageCount - currentImagesInListing.length,
           compressImageMaxWidth: 500,
           compressImageMaxHeight: 500
         }).then(images => {
             var tmpImages = images.map(i => {
                 return {uri: i.path, width: i.width, height: i.height, mime: i.mime, data: i.data};
-            });    
-          this.props.updateFunc(tmpImages, 'images')
-        }).catch(e => alert(e));
+            });
+
+            // update local image listing
+            currentImagesInListing = currentImagesInListing.concat(tmpImages);
+            this.props.updateFunc(currentImagesInListing, 'images')
+        }).catch();
     }
 
     render() 
@@ -49,7 +56,9 @@ class ImageStrip extends React.PureComponent
         return (
             <View style={{ marginTop: 10, marginLeft: 15, marginRight: 15 }}>
                 {this.props.images ? this.props.images.map((i, index) => ((index < 3) ? <ImageStripImage key={i.uri} img={i}/> : null)) : null}
-                <TouchableOpacity style={{height: 40, backgroundColor: Constants.themeYellowColor, borderRadius: 8}} onPress={() => this.pickMultiple()}>
+                <TouchableOpacity disabled={currentImagesInListing.length == 3} 
+                    style={{height: 40, backgroundColor: Constants.themeYellowColor, borderRadius: 8}} 
+                    onPress={() => this.pickMultiple()}>
                     <Icon name={'plus'} size={22}/>
                     <Text>Max 3 Images</Text>
                 </TouchableOpacity>

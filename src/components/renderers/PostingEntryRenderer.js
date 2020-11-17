@@ -50,11 +50,11 @@ class PostingEntryRenderer extends BasePureComponent
         const { data } = this.props;
 
         // convert date-string to date before using with 'format'
-        if (data.startMonth && typeof(data.startMonth) === 'string')
+        if (data.startMonth && typeof(data.startMonth) === 'string' && data.startMonth != 'null')
         {
             data.startMonth = new Date(data.startMonth);
         }
-        if (data.startDate && typeof(data.startstartDateMonth) === 'string')
+        if (data.startDate && typeof(data.startDate) === 'string' && data.startDate != 'null')
         {
             data.startDate = new Date(data.startDate);
         }

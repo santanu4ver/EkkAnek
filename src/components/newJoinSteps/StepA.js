@@ -215,7 +215,9 @@ class StepA extends BasePureComponent
         return (
             <View>
                 <Text style={Styles.formHeader}>Suit a Name to Your Event and Date</Text>
-                <ImageStrip updateFunc={this.props.updateFunc} images={this.props.images}/>
+                <ImageStrip updateFunc={this.props.updateFunc} 
+                            images={this.props.images}
+                            maxImageCount={3}/>
                 <FormInput fieldName={'nameActivity'} fieldLabel={'Name your activity'}
                     defaultValue={this.props.nameActivity}
                     fieldPlaceholder={'Place to visit or an activity'}
